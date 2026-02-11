@@ -1,0 +1,44 @@
+================================================================================
+Fix: "QSslSocket: cannot call unresolved function SSL_library_init"
+================================================================================
+Qt needs OpenSSL DLLs to make HTTPS calls (e.g. Twilio). They must be in the
+same folder as your .exe when you run the app.
+
+OPTION A - If you use Qt from Qt Creator (recommended)
+------------------------------------------------------
+1. Find your Qt install path (e.g. C:\Qt\5.15.2\msvc2019_64 or MinGW path).
+
+2. Copy these DLLs into the folder where your .exe is
+   (e.g. build-Project-Desktop_Qt_5_15_2_MSVC2019_64bit-Debug\debug\):
+
+   For Qt 5.x (MSVC):
+   - From: Qt\5.x.x\msvc20xx_64\bin\
+   - Or:  Qt\Tools\OpenSSL_Win64\bin\   (if present)
+   - Copy: libcrypto-1_1-x64.dll, libssl-1_1-x64.dll
+   - Or (older): libeay32.dll, ssleay32.dll
+
+   For Qt 5.x (MinGW):
+   - From: Qt\Tools\mingwxxx\opt\bin\  or  Qt\5.x.x\mingw81_64\bin\
+   - Copy: libeay32.dll, ssleay32.dll
+
+   For Qt 6.x:
+   - From: Qt\Tools\OpenSSL\Win_x64\bin\
+   - Copy: libcrypto-3-x64.dll, libssl-3-x64.dll
+   (or libcrypto-1_1-x64.dll, libssl-1_1-x64.dll depending on your Qt version)
+
+3. Use the correct architecture: 32-bit build -> 32-bit DLLs, 64-bit -> 64-bit.
+
+OPTION B - Download OpenSSL for Windows
+------------------------------------------------------
+1. Download "Win64 OpenSSL v3.x.x Light" from:
+   https://slproweb.com/products/Win32OpenSSL.html
+
+2. Install it, then copy from the install bin folder (e.g. C:\Program Files\OpenSSL-Win64\bin\):
+   - libcrypto-3-x64.dll (or libcrypto-1_1-x64.dll)
+   - libssl-3-x64.dll (or libssl-1_1-x64.dll)
+   into the same folder as your Project.exe.
+
+After copying, run your app again. The Twilio SMS should work and the SSL
+messages in the console should stop.
+
+================================================================================

@@ -1,0 +1,1284 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1230</width>
+    <height>687</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Gestion logistique — Livraison</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">QMainWindow { background: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #e2e8f0, stop:1 #cbd5e1); }
+QTabWidget::pane { border: 2px solid #94a3b8; border-radius: 12px; background: white; top: -2px; padding: 8px; }
+QTabBar::tab { background: #64748b; color: white; padding: 12px 28px; margin-right: 4px; border-top-left-radius: 8px; border-top-right-radius: 8px; font-weight: 600; font-size: 11pt; }
+QTabBar::tab:selected { background: white; color: #0f172a; border: 2px solid #64748b; border-bottom: none; }
+QTabBar::tab:hover:!selected { background: #475569; color: white; }
+QPushButton { background: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #0ea5e9, stop:1 #0284c7); color: white; border: none; padding: 10px 22px; border-radius: 8px; font-weight: 600; min-width: 90px; font-size: 10pt; }
+QPushButton:hover { background: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #38bdf8, stop:1 #0ea5e9); }
+QPushButton:pressed { background: #0369a1; }
+QPushButton:disabled { background: #94a3b8; color: #cbd5e1; }
+QLineEdit, QDateEdit, QComboBox { padding: 8px 12px; border: 2px solid #cbd5e1; border-radius: 8px; background: white; min-height: 24px; font-size: 10pt; }
+QLineEdit:focus, QDateEdit:focus, QComboBox:focus { border-color: #0ea5e9; }
+QLineEdit:hover, QDateEdit:hover, QComboBox:hover { border-color: #94a3b8; }
+QTableView { background: white; border: 2px solid #cbd5e1; border-radius: 10px; gridline-color: #e2e8f0; padding: 4px; }
+QTableView::item { padding: 6px; }
+QTableView::item:alternate { background: #f8fafc; }
+QTableView::item:selected { background: #0ea5e9; color: white; }
+QTableView::item:hover { background: #e0f2fe; }
+QHeaderView::section { background: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #0f172a, stop:1 #1e293b); color: white; padding: 10px 8px; font-weight: 700; font-size: 10pt; border: none; border-right: 1px solid #334155; }
+QHeaderView::section:first { border-top-left-radius: 8px; }
+QHeaderView::section:last { border-top-right-radius: 8px; }
+QGroupBox { font-weight: 700; border: 2px solid #94a3b8; border-radius: 12px; margin-top: 16px; padding: 16px 12px 12px 12px; padding-top: 24px; font-size: 11pt; background: rgba(255,255,255,0.6); }
+QGroupBox::title { subcontrol-origin: margin; left: 16px; padding: 4px 12px; background: #0f172a; color: white; border-radius: 6px; font-size: 10pt; }
+QLabel { color: #0f172a; font-size: 10pt; }
+QStatusBar { background: #1e293b; color: #94a3b8; font-size: 9pt; padding: 4px; }
+</string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <layout class="QVBoxLayout" name="mainLayout">
+    <property name="spacing">
+     <number>8</number>
+    </property>
+    <property name="leftMargin">
+     <number>12</number>
+    </property>
+    <property name="topMargin">
+     <number>12</number>
+    </property>
+    <property name="rightMargin">
+     <number>12</number>
+    </property>
+    <property name="bottomMargin">
+     <number>12</number>
+    </property>
+    <item>
+     <widget class="QTabWidget" name="tabWidget">
+      <property name="currentIndex">
+       <number>5</number>
+      </property>
+      <widget class="QWidget" name="tab">
+       <attribute name="title">
+        <string>Gestion de Clients</string>
+       </attribute>
+       <widget class="QGroupBox" name="groupListeClients">
+        <property name="geometry">
+         <rect>
+          <x>20</x>
+          <y>16</y>
+          <width>580</width>
+          <height>430</height>
+         </rect>
+        </property>
+        <property name="title">
+         <string>Liste des clients</string>
+        </property>
+       </widget>
+       <widget class="QGroupBox" name="groupNouveauClient">
+        <property name="geometry">
+         <rect>
+          <x>620</x>
+          <y>16</y>
+          <width>350</width>
+          <height>380</height>
+         </rect>
+        </property>
+        <property name="title">
+         <string>Nouveau client</string>
+        </property>
+        <widget class="QLabel" name="label_5">
+         <property name="geometry">
+          <rect>
+           <x>20</x>
+           <y>260</y>
+           <width>56</width>
+           <height>16</height>
+          </rect>
+         </property>
+         <property name="text">
+          <string>Email</string>
+         </property>
+        </widget>
+        <widget class="QLineEdit" name="emailEdit">
+         <property name="geometry">
+          <rect>
+           <x>130</x>
+           <y>260</y>
+           <width>200</width>
+           <height>44</height>
+          </rect>
+         </property>
+        </widget>
+       </widget>
+       <widget class="QGroupBox" name="groupSupprimerClient">
+        <property name="geometry">
+         <rect>
+          <x>20</x>
+          <y>456</y>
+          <width>580</width>
+          <height>80</height>
+         </rect>
+        </property>
+        <property name="title">
+         <string>Supprimer un client</string>
+        </property>
+       </widget>
+       <widget class="QLabel" name="label_2">
+        <property name="geometry">
+         <rect>
+          <x>640</x>
+          <y>128</y>
+          <width>56</width>
+          <height>16</height>
+         </rect>
+        </property>
+        <property name="text">
+         <string>Prénom</string>
+        </property>
+       </widget>
+       <widget class="QPushButton" name="ajouterButton">
+        <property name="geometry">
+         <rect>
+          <x>750</x>
+          <y>318</y>
+          <width>134</width>
+          <height>32</height>
+         </rect>
+        </property>
+        <property name="text">
+         <string>Ajouter</string>
+        </property>
+       </widget>
+       <widget class="QLineEdit" name="adresseEdit">
+        <property name="geometry">
+         <rect>
+          <x>750</x>
+          <y>178</y>
+          <width>200</width>
+          <height>44</height>
+         </rect>
+        </property>
+       </widget>
+       <widget class="QLineEdit" name="prenomEdit">
+        <property name="geometry">
+         <rect>
+          <x>750</x>
+          <y>128</y>
+          <width>200</width>
+          <height>44</height>
+         </rect>
+        </property>
+       </widget>
+       <widget class="QLabel" name="label_nom">
+        <property name="geometry">
+         <rect>
+          <x>640</x>
+          <y>78</y>
+          <width>56</width>
+          <height>16</height>
+         </rect>
+        </property>
+        <property name="text">
+         <string>Nom</string>
+        </property>
+       </widget>
+       <widget class="QLineEdit" name="nomEdit">
+        <property name="geometry">
+         <rect>
+          <x>750</x>
+          <y>76</y>
+          <width>200</width>
+          <height>44</height>
+         </rect>
+        </property>
+        <property name="placeholderText">
+         <string>Obligatoire</string>
+        </property>
+       </widget>
+       <widget class="QLabel" name="label_4">
+        <property name="geometry">
+         <rect>
+          <x>640</x>
+          <y>228</y>
+          <width>80</width>
+          <height>16</height>
+         </rect>
+        </property>
+        <property name="text">
+         <string>Téléphone</string>
+        </property>
+       </widget>
+       <widget class="QLabel" name="label_3">
+        <property name="geometry">
+         <rect>
+          <x>640</x>
+          <y>178</y>
+          <width>56</width>
+          <height>16</height>
+         </rect>
+        </property>
+        <property name="text">
+         <string>Adresse</string>
+        </property>
+       </widget>
+       <widget class="QLineEdit" name="telEdit">
+        <property name="geometry">
+         <rect>
+          <x>750</x>
+          <y>226</y>
+          <width>200</width>
+          <height>44</height>
+         </rect>
+        </property>
+       </widget>
+       <widget class="QTableView" name="tableView">
+        <property name="geometry">
+         <rect>
+          <x>40</x>
+          <y>50</y>
+          <width>540</width>
+          <height>320</height>
+         </rect>
+        </property>
+       </widget>
+       <widget class="QPushButton" name="afficherbutton">
+        <property name="geometry">
+         <rect>
+          <x>40</x>
+          <y>382</y>
+          <width>134</width>
+          <height>32</height>
+         </rect>
+        </property>
+        <property name="text">
+         <string>Afficher</string>
+        </property>
+       </widget>
+       <widget class="QLineEdit" name="idLineEdit_delete">
+        <property name="geometry">
+         <rect>
+          <x>40</x>
+          <y>495</y>
+          <width>160</width>
+          <height>44</height>
+         </rect>
+        </property>
+        <property name="placeholderText">
+         <string>ID client à supprimer</string>
+        </property>
+       </widget>
+       <widget class="QPushButton" name="deleteButton">
+        <property name="geometry">
+         <rect>
+          <x>220</x>
+          <y>493</y>
+          <width>134</width>
+          <height>30</height>
+         </rect>
+        </property>
+        <property name="text">
+         <string>Supprimer</string>
+        </property>
+       </widget>
+      </widget>
+      <widget class="QWidget" name="tab_2">
+       <attribute name="title">
+        <string>Modifier client</string>
+       </attribute>
+       <widget class="QGroupBox" name="groupModifierClient">
+        <property name="geometry">
+         <rect>
+          <x>80</x>
+          <y>60</y>
+          <width>500</width>
+          <height>380</height>
+         </rect>
+        </property>
+        <property name="title">
+         <string>Modifier un client</string>
+        </property>
+        <widget class="QLabel" name="label_up_id">
+         <property name="geometry">
+          <rect>
+           <x>80</x>
+           <y>50</y>
+           <width>80</width>
+           <height>16</height>
+          </rect>
+         </property>
+         <property name="text">
+          <string>ID client</string>
+         </property>
+        </widget>
+        <widget class="QLabel" name="label_up_nom">
+         <property name="geometry">
+          <rect>
+           <x>80</x>
+           <y>100</y>
+           <width>80</width>
+           <height>16</height>
+          </rect>
+         </property>
+         <property name="text">
+          <string>Nom</string>
+         </property>
+        </widget>
+        <widget class="QLabel" name="label_up_prenom">
+         <property name="geometry">
+          <rect>
+           <x>80</x>
+           <y>150</y>
+           <width>80</width>
+           <height>16</height>
+          </rect>
+         </property>
+         <property name="text">
+          <string>Prénom</string>
+         </property>
+        </widget>
+        <widget class="QLabel" name="label_up_adresse">
+         <property name="geometry">
+          <rect>
+           <x>80</x>
+           <y>210</y>
+           <width>80</width>
+           <height>16</height>
+          </rect>
+         </property>
+         <property name="text">
+          <string>Adresse</string>
+         </property>
+        </widget>
+        <widget class="QLabel" name="label_up_tel">
+         <property name="geometry">
+          <rect>
+           <x>80</x>
+           <y>260</y>
+           <width>80</width>
+           <height>16</height>
+          </rect>
+         </property>
+         <property name="text">
+          <string>Téléphone</string>
+         </property>
+        </widget>
+        <widget class="QLabel" name="label_up_email">
+         <property name="geometry">
+          <rect>
+           <x>80</x>
+           <y>310</y>
+           <width>80</width>
+           <height>16</height>
+          </rect>
+         </property>
+         <property name="text">
+          <string>Email</string>
+         </property>
+        </widget>
+        <widget class="QLineEdit" name="emailLineEdit_2">
+         <property name="geometry">
+          <rect>
+           <x>170</x>
+           <y>300</y>
+           <width>113</width>
+           <height>44</height>
+          </rect>
+         </property>
+        </widget>
+        <widget class="QLineEdit" name="telephoneLineEdit_2">
+         <property name="geometry">
+          <rect>
+           <x>170</x>
+           <y>250</y>
+           <width>113</width>
+           <height>44</height>
+          </rect>
+         </property>
+        </widget>
+        <widget class="QLineEdit" name="adresseLineEdit_2">
+         <property name="geometry">
+          <rect>
+           <x>170</x>
+           <y>190</y>
+           <width>113</width>
+           <height>44</height>
+          </rect>
+         </property>
+        </widget>
+        <widget class="QLineEdit" name="prenomLineEdit_2">
+         <property name="geometry">
+          <rect>
+           <x>170</x>
+           <y>140</y>
+           <width>113</width>
+           <height>44</height>
+          </rect>
+         </property>
+        </widget>
+        <widget class="QLineEdit" name="nomLineEdit_2">
+         <property name="geometry">
+          <rect>
+           <x>170</x>
+           <y>90</y>
+           <width>113</width>
+           <height>44</height>
+          </rect>
+         </property>
+        </widget>
+        <widget class="QLineEdit" name="idLineEdit">
+         <property name="geometry">
+          <rect>
+           <x>170</x>
+           <y>40</y>
+           <width>113</width>
+           <height>44</height>
+          </rect>
+         </property>
+        </widget>
+        <widget class="QPushButton" name="updateButton">
+         <property name="geometry">
+          <rect>
+           <x>330</x>
+           <y>160</y>
+           <width>134</width>
+           <height>51</height>
+          </rect>
+         </property>
+         <property name="text">
+          <string>Modifier</string>
+         </property>
+        </widget>
+       </widget>
+      </widget>
+      <widget class="QWidget" name="tab_commande">
+       <attribute name="title">
+        <string>Gestion des Commandes</string>
+       </attribute>
+       <widget class="QGroupBox" name="groupListeCommandes">
+        <property name="geometry">
+         <rect>
+          <x>20</x>
+          <y>16</y>
+          <width>580</width>
+          <height>430</height>
+         </rect>
+        </property>
+        <property name="title">
+         <string>Liste des commandes</string>
+        </property>
+       </widget>
+       <widget class="QGroupBox" name="groupNouvelleCommande">
+        <property name="geometry">
+         <rect>
+          <x>630</x>
+          <y>20</y>
+          <width>350</width>
+          <height>430</height>
+         </rect>
+        </property>
+        <property name="title">
+         <string>Nouvelle commande</string>
+        </property>
+        <widget class="QPushButton" name="ajouterCmdButton">
+         <property name="geometry">
+          <rect>
+           <x>130</x>
+           <y>340</y>
+           <width>134</width>
+           <height>51</height>
+          </rect>
+         </property>
+         <property name="text">
+          <string>Ajouter</string>
+         </property>
+        </widget>
+        <widget class="QLabel" name="label_idClientCmd">
+         <property name="geometry">
+          <rect>
+           <x>20</x>
+           <y>280</y>
+           <width>80</width>
+           <height>16</height>
+          </rect>
+         </property>
+         <property name="text">
+          <string>Client</string>
+         </property>
+        </widget>
+        <widget class="QComboBox" name="comboClientAdd">
+         <property name="geometry">
+          <rect>
+           <x>120</x>
+           <y>270</y>
+           <width>200</width>
+           <height>44</height>
+          </rect>
+         </property>
+        </widget>
+        <widget class="QLabel" name="label_statutCmd">
+         <property name="geometry">
+          <rect>
+           <x>20</x>
+           <y>230</y>
+           <width>80</width>
+           <height>16</height>
+          </rect>
+         </property>
+         <property name="text">
+          <string>Statut</string>
+         </property>
+        </widget>
+        <widget class="QComboBox" name="statutCombo">
+         <property name="geometry">
+          <rect>
+           <x>120</x>
+           <y>220</y>
+           <width>200</width>
+           <height>44</height>
+          </rect>
+         </property>
+        </widget>
+        <widget class="QLabel" name="label_nomCmd">
+         <property name="geometry">
+          <rect>
+           <x>20</x>
+           <y>180</y>
+           <width>80</width>
+           <height>16</height>
+          </rect>
+         </property>
+         <property name="text">
+          <string>Nom</string>
+         </property>
+        </widget>
+        <widget class="QLineEdit" name="nomCommandeEdit">
+         <property name="geometry">
+          <rect>
+           <x>120</x>
+           <y>170</y>
+           <width>200</width>
+           <height>44</height>
+          </rect>
+         </property>
+         <property name="placeholderText">
+          <string>Nom (commande)</string>
+         </property>
+        </widget>
+        <widget class="QLabel" name="label_montantCmd">
+         <property name="geometry">
+          <rect>
+           <x>20</x>
+           <y>130</y>
+           <width>80</width>
+           <height>16</height>
+          </rect>
+         </property>
+         <property name="text">
+          <string>Montant</string>
+         </property>
+        </widget>
+        <widget class="QLineEdit" name="montantEdit">
+         <property name="geometry">
+          <rect>
+           <x>120</x>
+           <y>120</y>
+           <width>200</width>
+           <height>44</height>
+          </rect>
+         </property>
+         <property name="placeholderText">
+          <string>Ex: 150.00</string>
+         </property>
+        </widget>
+        <widget class="QLabel" name="label_dateCmd">
+         <property name="geometry">
+          <rect>
+           <x>20</x>
+           <y>80</y>
+           <width>80</width>
+           <height>16</height>
+          </rect>
+         </property>
+         <property name="text">
+          <string>Date</string>
+         </property>
+        </widget>
+       </widget>
+       <widget class="QGroupBox" name="groupSupprimerCommande">
+        <property name="geometry">
+         <rect>
+          <x>20</x>
+          <y>456</y>
+          <width>580</width>
+          <height>80</height>
+         </rect>
+        </property>
+        <property name="title">
+         <string>Supprimer une commande</string>
+        </property>
+       </widget>
+       <widget class="QLabel" name="label_idCmdAuto">
+        <property name="geometry">
+         <rect>
+          <x>640</x>
+          <y>48</y>
+          <width>240</width>
+          <height>18</height>
+         </rect>
+        </property>
+        <property name="text">
+         <string>ID Commande : généré automatiquement</string>
+        </property>
+       </widget>
+       <widget class="QDateEdit" name="dateCommandeEdit">
+        <property name="geometry">
+         <rect>
+          <x>750</x>
+          <y>86</y>
+          <width>200</width>
+          <height>44</height>
+         </rect>
+        </property>
+        <property name="calendarPopup">
+         <bool>true</bool>
+        </property>
+       </widget>
+       <widget class="QTableView" name="tableViewCmd">
+        <property name="geometry">
+         <rect>
+          <x>40</x>
+          <y>50</y>
+          <width>540</width>
+          <height>320</height>
+         </rect>
+        </property>
+       </widget>
+       <widget class="QPushButton" name="afficherCmdButton">
+        <property name="geometry">
+         <rect>
+          <x>40</x>
+          <y>382</y>
+          <width>134</width>
+          <height>32</height>
+         </rect>
+        </property>
+        <property name="text">
+         <string>Afficher</string>
+        </property>
+       </widget>
+       <widget class="QLineEdit" name="idCmdDeleteEdit">
+        <property name="geometry">
+         <rect>
+          <x>40</x>
+          <y>495</y>
+          <width>160</width>
+          <height>44</height>
+         </rect>
+        </property>
+        <property name="placeholderText">
+         <string>ID commande à supprimer</string>
+        </property>
+       </widget>
+       <widget class="QPushButton" name="deleteCmdButton">
+        <property name="geometry">
+         <rect>
+          <x>220</x>
+          <y>493</y>
+          <width>134</width>
+          <height>30</height>
+         </rect>
+        </property>
+        <property name="text">
+         <string>Supprimer</string>
+        </property>
+       </widget>
+      </widget>
+      <widget class="QWidget" name="tab_commande_update">
+       <attribute name="title">
+        <string>Modifier Commande</string>
+       </attribute>
+       <widget class="QGroupBox" name="groupModifierCommande">
+        <property name="geometry">
+         <rect>
+          <x>80</x>
+          <y>24</y>
+          <width>500</width>
+          <height>380</height>
+         </rect>
+        </property>
+        <property name="title">
+         <string>Modifier une commande</string>
+        </property>
+        <widget class="QLabel" name="label_idCmdUp">
+         <property name="geometry">
+          <rect>
+           <x>50</x>
+           <y>50</y>
+           <width>80</width>
+           <height>16</height>
+          </rect>
+         </property>
+         <property name="text">
+          <string>ID Commande</string>
+         </property>
+        </widget>
+        <widget class="QLabel" name="label_dateCmdUp">
+         <property name="geometry">
+          <rect>
+           <x>50</x>
+           <y>110</y>
+           <width>80</width>
+           <height>16</height>
+          </rect>
+         </property>
+         <property name="text">
+          <string>Date</string>
+         </property>
+        </widget>
+        <widget class="QLabel" name="label_montantUp">
+         <property name="geometry">
+          <rect>
+           <x>40</x>
+           <y>170</y>
+           <width>80</width>
+           <height>16</height>
+          </rect>
+         </property>
+         <property name="text">
+          <string>Montant</string>
+         </property>
+        </widget>
+        <widget class="QLabel" name="label_nomUp">
+         <property name="geometry">
+          <rect>
+           <x>50</x>
+           <y>220</y>
+           <width>80</width>
+           <height>16</height>
+          </rect>
+         </property>
+         <property name="text">
+          <string>Nom</string>
+         </property>
+        </widget>
+        <widget class="QLabel" name="label_statutUp">
+         <property name="geometry">
+          <rect>
+           <x>50</x>
+           <y>270</y>
+           <width>80</width>
+           <height>16</height>
+          </rect>
+         </property>
+         <property name="text">
+          <string>Statut</string>
+         </property>
+        </widget>
+        <widget class="QLabel" name="label_idClientUp">
+         <property name="geometry">
+          <rect>
+           <x>50</x>
+           <y>320</y>
+           <width>80</width>
+           <height>16</height>
+          </rect>
+         </property>
+         <property name="text">
+          <string>Client</string>
+         </property>
+        </widget>
+        <widget class="QLineEdit" name="idCmdLineEdit">
+         <property name="geometry">
+          <rect>
+           <x>200</x>
+           <y>40</y>
+           <width>113</width>
+           <height>44</height>
+          </rect>
+         </property>
+        </widget>
+        <widget class="QDateEdit" name="dateCmdDateEdit_2">
+         <property name="geometry">
+          <rect>
+           <x>150</x>
+           <y>100</y>
+           <width>181</width>
+           <height>44</height>
+          </rect>
+         </property>
+         <property name="calendarPopup">
+          <bool>true</bool>
+         </property>
+        </widget>
+        <widget class="QLineEdit" name="montantLineEdit_2">
+         <property name="geometry">
+          <rect>
+           <x>142</x>
+           <y>160</y>
+           <width>191</width>
+           <height>44</height>
+          </rect>
+         </property>
+        </widget>
+        <widget class="QLineEdit" name="nomCmdLineEdit_2">
+         <property name="geometry">
+          <rect>
+           <x>140</x>
+           <y>210</y>
+           <width>200</width>
+           <height>44</height>
+          </rect>
+         </property>
+        </widget>
+        <widget class="QComboBox" name="comboClientModify">
+         <property name="geometry">
+          <rect>
+           <x>140</x>
+           <y>310</y>
+           <width>200</width>
+           <height>44</height>
+          </rect>
+         </property>
+        </widget>
+        <widget class="QComboBox" name="statutCombo_2">
+         <property name="geometry">
+          <rect>
+           <x>140</x>
+           <y>260</y>
+           <width>201</width>
+           <height>44</height>
+          </rect>
+         </property>
+        </widget>
+        <widget class="QPushButton" name="updateCmdButton">
+         <property name="geometry">
+          <rect>
+           <x>360</x>
+           <y>180</y>
+           <width>134</width>
+           <height>51</height>
+          </rect>
+         </property>
+         <property name="text">
+          <string>Modifier</string>
+         </property>
+        </widget>
+       </widget>
+      </widget>
+      <widget class="QWidget" name="tab_recherche_clients">
+       <attribute name="title">
+        <string>Recherche &amp; Stats — Clients</string>
+       </attribute>
+       <widget class="QLabel" name="label_rech_nom">
+        <property name="geometry">
+         <rect>
+          <x>30</x>
+          <y>20</y>
+          <width>80</width>
+          <height>20</height>
+         </rect>
+        </property>
+        <property name="text">
+         <string>Nom</string>
+        </property>
+       </widget>
+       <widget class="QLineEdit" name="rechNomEdit">
+        <property name="geometry">
+         <rect>
+          <x>100</x>
+          <y>12</y>
+          <width>120</width>
+          <height>44</height>
+         </rect>
+        </property>
+        <property name="placeholderText">
+         <string>Filtrer par nom</string>
+        </property>
+       </widget>
+       <widget class="QLabel" name="label_rech_prenom">
+        <property name="geometry">
+         <rect>
+          <x>250</x>
+          <y>20</y>
+          <width>80</width>
+          <height>20</height>
+         </rect>
+        </property>
+        <property name="text">
+         <string>Prénom</string>
+        </property>
+       </widget>
+       <widget class="QLineEdit" name="rechPrenomEdit">
+        <property name="geometry">
+         <rect>
+          <x>320</x>
+          <y>12</y>
+          <width>120</width>
+          <height>44</height>
+         </rect>
+        </property>
+        <property name="placeholderText">
+         <string>Filtrer par prénom</string>
+        </property>
+       </widget>
+       <widget class="QLabel" name="label_rech_email">
+        <property name="geometry">
+         <rect>
+          <x>470</x>
+          <y>20</y>
+          <width>80</width>
+          <height>20</height>
+         </rect>
+        </property>
+        <property name="text">
+         <string>Email</string>
+        </property>
+       </widget>
+       <widget class="QLineEdit" name="rechEmailEdit">
+        <property name="geometry">
+         <rect>
+          <x>540</x>
+          <y>12</y>
+          <width>140</width>
+          <height>44</height>
+         </rect>
+        </property>
+        <property name="placeholderText">
+         <string>Filtrer par email</string>
+        </property>
+       </widget>
+       <widget class="QPushButton" name="btnRechercherClient">
+        <property name="geometry">
+         <rect>
+          <x>810</x>
+          <y>10</y>
+          <width>191</width>
+          <height>41</height>
+         </rect>
+        </property>
+        <property name="text">
+         <string>Rechercher</string>
+        </property>
+       </widget>
+       <widget class="QLabel" name="label_tri_client">
+        <property name="geometry">
+         <rect>
+          <x>620</x>
+          <y>200</y>
+          <width>100</width>
+          <height>20</height>
+         </rect>
+        </property>
+        <property name="text">
+         <string>Tri par</string>
+        </property>
+       </widget>
+       <widget class="QComboBox" name="triClientCombo">
+        <property name="geometry">
+         <rect>
+          <x>670</x>
+          <y>210</y>
+          <width>100</width>
+          <height>44</height>
+         </rect>
+        </property>
+       </widget>
+       <widget class="QComboBox" name="ordreTriClientCombo">
+        <property name="geometry">
+         <rect>
+          <x>780</x>
+          <y>210</y>
+          <width>100</width>
+          <height>44</height>
+         </rect>
+        </property>
+       </widget>
+       <widget class="QPushButton" name="btnTrierClient">
+        <property name="geometry">
+         <rect>
+          <x>890</x>
+          <y>220</y>
+          <width>161</width>
+          <height>41</height>
+         </rect>
+        </property>
+        <property name="text">
+         <string>Appliquer tri</string>
+        </property>
+       </widget>
+       <widget class="QTableView" name="tableViewRechercheClient">
+        <property name="geometry">
+         <rect>
+          <x>20</x>
+          <y>85</y>
+          <width>600</width>
+          <height>391</height>
+         </rect>
+        </property>
+       </widget>
+       <widget class="QWidget" name="chartClientWidget" native="true">
+        <property name="geometry">
+         <rect>
+          <x>640</x>
+          <y>270</y>
+          <width>400</width>
+          <height>220</height>
+         </rect>
+        </property>
+       </widget>
+       <widget class="QPushButton" name="btnExportPdfClients">
+        <property name="geometry">
+         <rect>
+          <x>640</x>
+          <y>85</y>
+          <width>191</width>
+          <height>41</height>
+         </rect>
+        </property>
+        <property name="text">
+         <string>Exporter en PDF</string>
+        </property>
+       </widget>
+       <widget class="QLabel" name="labelNbClients">
+        <property name="geometry">
+         <rect>
+          <x>640</x>
+          <y>130</y>
+          <width>280</width>
+          <height>24</height>
+         </rect>
+        </property>
+        <property name="text">
+         <string>Nombre de clients : —</string>
+        </property>
+       </widget>
+       <widget class="QPushButton" name="btnListeAlphaClient">
+        <property name="geometry">
+         <rect>
+          <x>690</x>
+          <y>160</y>
+          <width>261</width>
+          <height>41</height>
+         </rect>
+        </property>
+        <property name="text">
+         <string>Liste alphabétique</string>
+        </property>
+       </widget>
+      </widget>
+      <widget class="QWidget" name="tab_recherche_commandes">
+       <attribute name="title">
+        <string>Recherche &amp; Stats — Commandes</string>
+       </attribute>
+       <widget class="QLabel" name="label_rech_idc">
+        <property name="geometry">
+         <rect>
+          <x>20</x>
+          <y>15</y>
+          <width>90</width>
+          <height>20</height>
+         </rect>
+        </property>
+        <property name="text">
+         <string>ID Commande</string>
+        </property>
+       </widget>
+       <widget class="QLineEdit" name="rechIdCmdEdit">
+        <property name="geometry">
+         <rect>
+          <x>110</x>
+          <y>12</y>
+          <width>100</width>
+          <height>44</height>
+         </rect>
+        </property>
+       </widget>
+       <widget class="QLabel" name="label_rech_statut">
+        <property name="geometry">
+         <rect>
+          <x>230</x>
+          <y>15</y>
+          <width>50</width>
+          <height>20</height>
+         </rect>
+        </property>
+        <property name="text">
+         <string>Statut</string>
+        </property>
+       </widget>
+       <widget class="QComboBox" name="rechStatutCombo">
+        <property name="geometry">
+         <rect>
+          <x>280</x>
+          <y>12</y>
+          <width>120</width>
+          <height>44</height>
+         </rect>
+        </property>
+       </widget>
+       <widget class="QLabel" name="label_rech_idcl">
+        <property name="geometry">
+         <rect>
+          <x>420</x>
+          <y>15</y>
+          <width>60</width>
+          <height>20</height>
+         </rect>
+        </property>
+        <property name="text">
+         <string>ID Client</string>
+        </property>
+       </widget>
+       <widget class="QLineEdit" name="rechIdClientEdit">
+        <property name="geometry">
+         <rect>
+          <x>480</x>
+          <y>12</y>
+          <width>80</width>
+          <height>44</height>
+         </rect>
+        </property>
+       </widget>
+       <widget class="QPushButton" name="btnRechercherCommande">
+        <property name="geometry">
+         <rect>
+          <x>610</x>
+          <y>10</y>
+          <width>161</width>
+          <height>51</height>
+         </rect>
+        </property>
+        <property name="text">
+         <string>Rechercher</string>
+        </property>
+       </widget>
+       <widget class="QLabel" name="label_tri_cmd">
+        <property name="geometry">
+         <rect>
+          <x>60</x>
+          <y>60</y>
+          <width>100</width>
+          <height>20</height>
+         </rect>
+        </property>
+        <property name="text">
+         <string>Tri par</string>
+        </property>
+       </widget>
+       <widget class="QComboBox" name="triCommandeCombo">
+        <property name="geometry">
+         <rect>
+          <x>140</x>
+          <y>60</y>
+          <width>100</width>
+          <height>44</height>
+         </rect>
+        </property>
+       </widget>
+       <widget class="QComboBox" name="ordreTriCmdCombo">
+        <property name="geometry">
+         <rect>
+          <x>280</x>
+          <y>60</y>
+          <width>100</width>
+          <height>44</height>
+         </rect>
+        </property>
+       </widget>
+       <widget class="QPushButton" name="btnTrierCommande">
+        <property name="geometry">
+         <rect>
+          <x>400</x>
+          <y>60</y>
+          <width>161</width>
+          <height>41</height>
+         </rect>
+        </property>
+        <property name="text">
+         <string>Appliquer tri</string>
+        </property>
+       </widget>
+       <widget class="QTableView" name="tableViewRechercheCmd">
+        <property name="geometry">
+         <rect>
+          <x>20</x>
+          <y>130</y>
+          <width>600</width>
+          <height>331</height>
+         </rect>
+        </property>
+       </widget>
+       <widget class="QWidget" name="chartCommandeWidget" native="true">
+        <property name="geometry">
+         <rect>
+          <x>630</x>
+          <y>209</y>
+          <width>400</width>
+          <height>331</height>
+         </rect>
+        </property>
+        <property name="cursor">
+         <cursorShape>ArrowCursor</cursorShape>
+        </property>
+       </widget>
+       <widget class="QPushButton" name="btnExportPdfCommandes">
+        <property name="geometry">
+         <rect>
+          <x>640</x>
+          <y>85</y>
+          <width>301</width>
+          <height>41</height>
+         </rect>
+        </property>
+        <property name="text">
+         <string>Exporter en PDF</string>
+        </property>
+       </widget>
+       <widget class="QLabel" name="labelChiffreAffaires">
+        <property name="geometry">
+         <rect>
+          <x>640</x>
+          <y>130</y>
+          <width>280</width>
+          <height>24</height>
+         </rect>
+        </property>
+        <property name="text">
+         <string>Chiffre d'affaires total : —</string>
+        </property>
+       </widget>
+       <widget class="QLineEdit" name="cmdParClientEdit">
+        <property name="geometry">
+         <rect>
+          <x>250</x>
+          <y>60</y>
+          <width>16</width>
+          <height>44</height>
+         </rect>
+        </property>
+       </widget>
+      </widget>
+     </widget>
+    </item>
+   </layout>
+  </widget>
+  <widget class="QMenuBar" name="menubar">
+   <property name="geometry">
+    <rect>
+     <x>0</x>
+     <y>0</y>
+     <width>1230</width>
+     <height>26</height>
+    </rect>
+   </property>
+  </widget>
+  <widget class="QStatusBar" name="statusbar"/>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>
